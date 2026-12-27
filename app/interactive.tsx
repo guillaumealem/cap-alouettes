@@ -2,10 +2,12 @@ import { Mail, Menu, X, CircleCheck } from "lucide-react";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { ClubLogo } from "./club-logo";
 import { club, demo } from "./club";
+import { partners } from "./partners-data";
 
 const links = [
   ["accueil", "Accueil"],
   ["contact", "Nous contacter"],
+  ...(partners.length ? [["partenaires", "Nos partenaires"]] : []),
 ];
 
 export function Header() {
@@ -16,15 +18,17 @@ export function Header() {
   useEffect(() => {
     function highlight() {
       const top = document.getElementById("contact")?.getBoundingClientRect().top;
+      const partnerTop = document.getElementById("partenaires")?.getBoundingClientRect().top;
       const bottom = document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 4;
       const atContact = window.scrollY === 0
         ? location.hash === "#contact"
         : bottom || (top !== undefined && top <= window.innerHeight * .42);
-      setActive(atContact ? "contact" : "accueil");
+      const atPartners = partners.length > 0 && (location.hash === "#partenaires" && window.scrollY === 0 || window.scrollY > 0 && (bottom || (partnerTop !== undefined && partnerTop <= window.innerHeight * .42)));
+      setActive(atPartners ? "partenaires" : atContact ? "contact" : "accueil");
     }
     highlight();
-    if (location.hash === "#contact") {
-      document.getElementById("contact")?.scrollIntoView({ behavior: "instant" });
+    if (location.hash === "#contact" || location.hash === "#partenaires") {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     }
     window.addEventListener("scroll", highlight, { passive: true });
     window.addEventListener("hashchange", highlight);
