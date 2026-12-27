@@ -16,13 +16,20 @@ Pour le signaler à Google, utiliser la rubrique **Sitemaps** de la [Search Cons
 
 ## Développement
 
-Utiliser Node.js 22.13 ou une version ultérieure compatible.
+Pour installer les dépendances, utiliser `npm ci` avec Node.js 22.13 ou une version ultérieure compatible. Si le terminal utilise encore Node.js 18, lancer cette commande d’installation à la place pour que Vite dispose de ses composants natifs.
 
 ```sh
-npm ci
+npx --yes --package=node@22.24.0 -- npm ci
+```
+
+Le projet inclut sa propre version de Node.js pour les scripts npm. Pour démarrer le site après installation, lancer simplement
+
+```sh
 npm run dev
 ```
 
-Ouvrir [le site local](http://127.0.0.1:5173/). Pour vérifier la version statique, lancer `npm run build` puis `npm start`. Le dossier `dist/` peut être hébergé dans un sous-dossier ou à la racine d’un domaine.
+Ouvrir [le site local](http://127.0.0.1:5173/). Si le port 5173 est occupé, Vite affiche l’adresse du prochain port disponible. Pour arrêter le serveur, appuyer sur `Ctrl+C`.
+
+Pour vérifier la version statique, lancer `npm run build` puis `npm start`. Le dossier `dist/` peut être hébergé dans un sous-dossier ou à la racine d’un domaine.
 
 Les composants et les styles sont dans `app/`. Les photos, le logo, les polices et les [crédits](public/credits.html) sont dans `public/`.
