@@ -46,7 +46,6 @@ export default function Home() {
         <a href="#accueil" className="brand" aria-label="Cap’Alouettes – Retour à l’accueil"><ClubLogo /></a>
         <span>Association de course à pied • Benet (85)</span>
         <a className="social" href={club.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a className="social" href="./credits.html">Crédits</a>
       </div>
     </footer>
   </>;
