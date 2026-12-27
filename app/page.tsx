@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone, UsersRound } from "lucide-react";
 import { ClubLogo } from "./club-logo";
 import { club, demo } from "./club";
 import { FacebookFeed } from "./facebook-feed";
+import { Partners } from "./partners";
 import { Contact, Header } from "./interactive";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
         </div>
         <FacebookFeed />
       </section>
+      <Partners />
       <section id="contact" className="practical" aria-labelledby="titre-contact">
         <div className="container practical-inner">
           <div className="contact-info">
