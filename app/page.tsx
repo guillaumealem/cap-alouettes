@@ -26,6 +26,7 @@ export default function Home() {
         </div>
         <FacebookFeed />
       </section>
+      <Partners />
       <section id="contact" className="practical" aria-labelledby="titre-contact">
         <div className="container practical-inner">
           <div className="contact-info">
@@ -41,7 +42,6 @@ export default function Home() {
           <Contact />
         </div>
       </section>
-      <Partners />
     </main>
     <footer>
       <div className="container">
