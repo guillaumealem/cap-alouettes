@@ -12,13 +12,39 @@
 }
 
 :root {
-  --ink: #101011;
+  color-scheme: light;
+  --charcoal: #101011;
+  --ink: var(--charcoal);
   --text: #222224;
+  --muted: #504d4b;
   --paper: #fffcf8;
+  --page: var(--paper);
+  --surface: #fff;
+  --bar: var(--surface);
+  --contact: #f3f0ed;
+  --line: #dedbd8;
+  --field: #fff;
   --red: #ae0b14;
   --action: var(--red);
   --red-dark: #900812;
+  --accent: var(--red);
+  --success: #116033;
   --header: clamp(5.5rem, 6.9vw, 7rem);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #fff;
+  --text: #eeeef0;
+  --muted: #c3c3ca;
+  --page: #131315;
+  --surface: #202023;
+  --bar: var(--charcoal);
+  --contact: #1b1b1e;
+  --line: #3e3e44;
+  --field: #121214;
+  --accent: #ff858a;
+  --success: #78dfa6;
 }
 
 * {
@@ -34,7 +60,7 @@ body {
   margin: 0;
   font: 1rem/1.55 "DM Sans", sans-serif;
   color: var(--text);
-  background: var(--paper);
+  background: var(--page);
 }
 
 img,
@@ -73,13 +99,11 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--red-dark);
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
-header :focus-visible,
-.intro :focus-visible,
-footer :focus-visible {
+.intro :focus-visible {
   outline-color: white;
 }
 
@@ -89,7 +113,7 @@ footer :focus-visible {
   top: -100px;
   left: 1rem;
   padding: .7rem;
-  background: white;
+  background: var(--surface);
 }
 
 .skip:focus {
@@ -143,8 +167,8 @@ h3 {
 header,
 footer,
 nav.open {
-  background: #000;
-  color: white;
+  background: var(--bar);
+  color: var(--ink);
 }
 
 header {
@@ -152,6 +176,7 @@ header {
   top: 0;
   z-index: 5;
   height: var(--header);
+  box-shadow: 0 1px 0 rgb(128 128 128 / 15%);
 }
 
 .bar,
@@ -166,12 +191,36 @@ footer .container,
 
 .bar {
   height: 100%;
-  justify-content: space-between;
+  gap: clamp(1.25rem, 2.4vw, 3.35rem);
 }
 
 .brand {
   width: clamp(18rem, 27vw, 27.5rem);
-  flex-shrink: 0;
+}
+
+.bar .brand {
+  margin-right: auto;
+  min-width: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  flex: none;
+  width: 10.25rem;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  font-size: .92rem;
+  font-weight: 650;
+  background: var(--page);
+}
+
+.theme-toggle:hover {
+  background: var(--contact);
+  border-color: currentColor;
 }
 
 nav {
@@ -199,7 +248,10 @@ nav a::after {
   background: var(--red);
 }
 
-nav a:hover::after,
+nav a:not([aria-current]):hover {
+  color: var(--accent);
+}
+
 nav a[aria-current]::after {
   transform: scaleX(1);
 }
@@ -213,7 +265,7 @@ nav a[aria-current]::after {
   grid-template-columns: minmax(0, 1fr) min(31vw, 37.5rem) minmax(0, 1fr);
   align-items: center;
   min-height: clamp(30rem, 38vw, 44rem);
-  background: linear-gradient(to right, var(--red) 50%, white 50%);
+  background: linear-gradient(to right, var(--red) 50%, var(--surface) 50%);
 }
 
 .hero-photo {
@@ -231,6 +283,10 @@ nav a[aria-current]::after {
   object-position: 90% 60%;
   clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
   filter: grayscale(100%) contrast(1.05);
+}
+
+[data-theme="dark"] .landscape {
+  filter: grayscale(100%) brightness(.8);
 }
 
 .intro {
@@ -271,7 +327,7 @@ h1 {
 }
 
 h1 span {
-  color: var(--ink);
+  color: var(--charcoal);
 }
 
 .intro p {
@@ -283,7 +339,7 @@ h1 span {
 }
 
 .join {
-  background: var(--ink);
+  background: var(--charcoal);
   margin-top: clamp(1.25rem, 1.75vw, 2rem);
   font-size: clamp(1rem, 1.21vw, 1.25rem);
   padding: .96em 1.57em;
@@ -291,7 +347,7 @@ h1 span {
 
 .join:hover {
   background: var(--paper);
-  color: var(--ink);
+  color: var(--charcoal);
 }
 
 h2 {
@@ -376,7 +432,7 @@ h3 {
 }
 
 .revoke:hover {
-  color: var(--red-dark);
+  color: var(--accent);
 }
 
 .timeline {
@@ -400,7 +456,7 @@ h3 {
 }
 
 .practical {
-  background: #f3f0ed;
+  background: var(--contact);
 }
 
 .practical-inner {
@@ -439,7 +495,7 @@ h3 {
 }
 
 .details svg {
-  color: var(--action);
+  color: var(--accent);
 }
 
 .details a:hover,
@@ -470,7 +526,7 @@ input,
 textarea {
   width: 100%;
   min-width: 0;
-  background: #fff;
+  background: var(--field);
   border: 1px solid #888583;
   border-radius: .6rem;
   padding: .76rem;
@@ -483,7 +539,7 @@ textarea {
 }
 
 .demo {
-  color: #4b4846;
+  color: var(--muted);
   font-size: .9rem;
 }
 
@@ -510,7 +566,7 @@ form button {
   display: flex;
   align-items: center;
   gap: .65rem;
-  color: #116033;
+  color: var(--success);
   font-weight: 650;
 }
 
@@ -524,7 +580,7 @@ form [role="alert"] {
 }
 
 [role="alert"] {
-  color: var(--red-dark);
+  color: var(--accent);
   overflow-wrap: anywhere;
 }
 
@@ -547,6 +603,14 @@ footer .social {
 }
 
 @media (max-width:1130px) {
+  .theme-toggle {
+    width: 44px;
+  }
+
+  .theme-toggle span {
+    display: none;
+  }
+
   .container {
     width: 89%;
   }
@@ -632,7 +696,13 @@ footer .social {
     width: min(49vw, 21rem);
   }
 
+  .bar {
+    gap: .6rem;
+  }
+
   .menu {
+    order: 1;
+    flex: none;
     display: grid;
     place-items: center;
     margin-right: -.45rem;
@@ -687,7 +757,7 @@ footer .social {
 
   .club-feed {
     grid-column: 1/-1;
-    background: white;
+    background: var(--surface);
     margin: 0;
     width: 100%;
     padding: 2.5rem 6%;
@@ -806,10 +876,10 @@ footer .social {
 .partners { padding: clamp(2.5rem, 5vw, 5rem) 0; text-align: center; }
 .partners h2 { justify-content: center; margin-bottom: 1rem; }
 .partners-grid { list-style: none; padding: 0; margin: 2rem auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 64rem; }
-.partner-card { background: white; border: 1px solid #dedbd8; border-radius: .6rem; min-width: 0; }
-.partner-card > a, .partner-card > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; min-height: 9rem; padding: 1.25rem; color: #555; }
+.partner-card { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; min-width: 0; }
+.partner-card > a, .partner-card > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; min-height: 9rem; padding: 1.25rem; color: var(--muted); }
 .partner-card img { width: 100%; height: 6rem; object-fit: contain; }
-.partner-card > a:hover { box-shadow: inset 0 0 0 2px var(--red); border-radius: .6rem; }
-.partner-contact { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.partner-card > a:hover { box-shadow: inset 0 0 0 2px var(--accent); border-radius: .6rem; }
+.partner-contact { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 610px) { .partners-grid { grid-template-columns: 1fr; gap: .75rem; } .partner-card > a, .partner-card > div { min-height: 7rem; } }
 @media (min-width: 876px) and (max-width: 1130px) { nav { gap: .85rem; } }

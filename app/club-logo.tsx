@@ -16,12 +16,14 @@ export function ClubLogo() {
           <feFuncA type="linear" slope="1.04" />
         </feComponentTransfer>
         <feFlood floodColor="var(--red)" result="red" />
-        {/* Use the difference between red and green to separate the red areas from the white details. */}
-        <feColorMatrix in="SourceGraphic" values="
-          0 0 0 0 1
-          0 0 0 0 1
-          0 0 0 0 1
+        {/* Only the neutral lettering changes color with the theme. */}
+        <feColorMatrix in="SourceGraphic" result="neutral" values="
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0 0
          -2 2 0 0 1" />
+        <feFlood floodColor="var(--ink)" />
+        <feComposite in2="neutral" operator="in" />
         <feComposite in2="red" operator="over" />
         <feComposite in2="silhouette" operator="in" />
       </filter>

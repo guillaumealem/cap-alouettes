@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Apply the saved theme before the first paint.
+      try {
+        if (localStorage.getItem("cap-alouettes:theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {
+        // Storage can be blocked by the browser.
+      }
+    </script>
     <title>Cap’Alouettes • Course à pied à Benet (85)</title>
     <link rel="canonical" href="https://guillaumealem.github.io/cap-alouettes/" />
     <link rel="sitemap" type="application/xml" href="./sitemap.xml" title="Plan du site" />

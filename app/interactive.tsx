@@ -1,4 +1,4 @@
-import { Mail, Menu, X, CircleCheck } from "lucide-react";
+import { Mail, Menu, Moon, Sun, X, CircleCheck } from "lucide-react";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { ClubLogo } from "./club-logo";
 import { club, demo } from "./club";
@@ -10,32 +10,65 @@ const links = [
   ["contact", "Nous contacter"],
 ];
 
+function ThemeToggle() {
+  const [dark, setDark] = useState(document.documentElement.dataset.theme === "dark");
+  const label = dark ? "Mode clair" : "Mode sombre";
+  const Icon = dark ? Sun : Moon;
+
+  function changeTheme() {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    setDark(!dark);
+    try {
+      localStorage.setItem("cap-alouettes:theme", theme);
+    } catch {
+      // Keep the selected theme for this page even if storage is blocked.
+    }
+  }
+
+  return (
+    <button type="button" className="theme-toggle" onClick={changeTheme}
+      aria-label={label} title={label}>
+      <Icon aria-hidden size={19} />
+      <span>{label}</span>
+    </button>
+  );
+}
+
 export function Header() {
   const [open, toggle] = useState(false);
   const [active, setActive] = useState("accueil");
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const contact = document.getElementById("contact");
+    const partnerSection = document.getElementById("partenaires");
+
     function highlight() {
-      const top = document.getElementById("contact")?.getBoundingClientRect().top;
-      const partnerTop = document.getElementById("partenaires")?.getBoundingClientRect().top;
-      const bottom = document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 4;
-      const atContact = window.scrollY === 0
-        ? location.hash === "#contact"
-        : bottom || (top !== undefined && top <= window.innerHeight * .42);
-      const atPartners = partners.length > 0 && (location.hash === "#partenaires" && window.scrollY === 0 || window.scrollY > 0 && (partnerTop !== undefined && partnerTop <= window.innerHeight * .42));
-      setActive(atContact ? "contact" : atPartners ? "partenaires" : "accueil");
+      if (window.scrollY <= 1) {
+        setActive("accueil");
+        return;
+      }
+
+      const threshold = window.innerHeight * .42;
+      const atBottom = document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 4;
+      if (atBottom || (contact && contact.getBoundingClientRect().top <= threshold)) {
+        setActive("contact");
+      } else if (partnerSection && partnerSection.getBoundingClientRect().top <= threshold) {
+        setActive("partenaires");
+      } else {
+        setActive("accueil");
+      }
     }
-    highlight();
+
     if (location.hash === "#contact" || location.hash === "#partenaires") {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     }
+    highlight();
     window.addEventListener("scroll", highlight, { passive: true });
-    window.addEventListener("hashchange", highlight);
     window.addEventListener("resize", highlight);
     return () => {
       window.removeEventListener("scroll", highlight);
-      window.removeEventListener("hashchange", highlight);
       window.removeEventListener("resize", highlight);
     };
   }, []);
@@ -56,6 +89,7 @@ export function Header() {
           <a key={id} href={'#' + id} aria-current={active === id ? "location" : undefined} onClick={() => toggle(false)}>{label}</a>
         ))}
       </nav>
+      <ThemeToggle />
     </div>
   </header>;
 }
