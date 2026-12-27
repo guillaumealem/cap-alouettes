@@ -1,9 +1,58 @@
-import { Mail, MapPin, Phone, UsersRound } from "lucide-react";
+import { useRef } from "react";
+import { Mail, MapPin, Phone, UsersRound, X } from "lucide-react";
 import { ClubLogo } from "./club-logo";
 import { club, demo } from "./club";
 import { FacebookFeed } from "./facebook-feed";
 import { Partners } from "./partners";
 import { Contact, Header } from "./interactive";
+
+function LegalNotice() {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  return <>
+    <button className="legal-link" type="button" aria-haspopup="dialog"
+      onClick={() => dialog.current?.showModal()}>Mentions légales</button>
+    <dialog ref={dialog} className="legal-dialog" aria-labelledby="titre-mentions"
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          event.currentTarget.close();
+        }
+      }}>
+      <div className="legal-heading">
+        <h2 id="titre-mentions">Mentions légales</h2>
+        <button className="legal-close" type="button" aria-label="Fermer les mentions légales"
+          onClick={() => dialog.current?.close()}><X size={22} aria-hidden /></button>
+      </div>
+      <div className="legal-content">
+        <section>
+          <h3>Éditeur du site</h3>
+          <p>CAP’ALOUETTES — Association loi 1901<br />
+            Siège social : 15 rue Jean Moulin, 85490 Benet<br />
+            Numéro RNA : W851002079<br />
+            Téléphone : <a href={club.tel}>{club.telephone}</a><br />
+            Directeur de la publication : [nom à confirmer]</p>
+        </section>
+        <section>
+          <h3>Hébergement</h3>
+          <p>GitHub Pages — GitHub, Inc.<br />
+            88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br />
+            Téléphone : +1 415 735 4488</p>
+        </section>
+        <section>
+          <h3>Propriété intellectuelle</h3>
+          <p>Les contenus du site sont protégés par les droits de leurs auteurs respectifs. Toute reproduction est soumise à leur autorisation, sauf exception légale ou licence applicable.</p>
+        </section>
+        <section>
+          <h3>Création du site</h3>
+          <p>MARNOÏ — Le numérique simple et responsable.</p>
+        </section>
+      </div>
+    </dialog>
+  </>;
+}
 
 export default function Home() {
   return <>
@@ -47,7 +96,10 @@ export default function Home() {
       <div className="container">
         <a href="#accueil" className="brand" aria-label="Cap’Alouettes – Retour à l’accueil"><ClubLogo /></a>
         <span>Association de course à pied • Benet (85)</span>
-        <a className="social" href={club.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+        <div className="footer-links">
+          <a className="social" href={club.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          <LegalNotice />
+        </div>
       </div>
     </footer>
   </>;
