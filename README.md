@@ -8,6 +8,12 @@ Dans `app/club.ts`, l’adresse `###@cap-alouettes.fr` indique le mode démonstr
 
 Pour activer l’envoi, remplacer l’adresse de démonstration par celle du club. Cette adresse sera visible dans la page. [FormSubmit](https://formsubmit.co/help) demande de la confirmer au premier envoi et conserve les messages pendant 30 jours. L’objet reçu est « Contact depuis le site ». Le site fonctionne sans base de données.
 
+## Référencement
+
+Le [sitemap XML](https://guillaumealem.github.io/cap-alouettes/sitemap.xml) contient les pages publiques du club et les images principales de l’accueil. Mettre à jour `public/sitemap.xml` lors de l’ajout ou du retrait d’une page. Les sections de la page d’accueil partagent la même URL.
+
+Pour le signaler à Google, utiliser la rubrique **Sitemaps** de la [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fguillaumealem.github.io%2Fcap-alouettes%2F). Sur GitHub Pages, ce projet est hébergé dans un sous-dossier et ne contrôle pas le fichier `robots.txt` à la racine du domaine.
+
 ## Développement
 
 Utiliser Node.js 22.13 ou une version ultérieure compatible.
