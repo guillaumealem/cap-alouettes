@@ -6,8 +6,8 @@ import { partners } from "./partners-data";
 
 const links = [
   ["accueil", "Accueil"],
-  ["contact", "Nous contacter"],
   ...(partners.length ? [["partenaires", "Nos partenaires"]] : []),
+  ["contact", "Nous contacter"],
 ];
 
 export function Header() {
@@ -23,8 +23,8 @@ export function Header() {
       const atContact = window.scrollY === 0
         ? location.hash === "#contact"
         : bottom || (top !== undefined && top <= window.innerHeight * .42);
-      const atPartners = partners.length > 0 && (location.hash === "#partenaires" && window.scrollY === 0 || window.scrollY > 0 && (bottom || (partnerTop !== undefined && partnerTop <= window.innerHeight * .42)));
-      setActive(atPartners ? "partenaires" : atContact ? "contact" : "accueil");
+      const atPartners = partners.length > 0 && (location.hash === "#partenaires" && window.scrollY === 0 || window.scrollY > 0 && (partnerTop !== undefined && partnerTop <= window.innerHeight * .42));
+      setActive(atContact ? "contact" : atPartners ? "partenaires" : "accueil");
     }
     highlight();
     if (location.hash === "#contact" || location.hash === "#partenaires") {
