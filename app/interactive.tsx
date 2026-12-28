@@ -11,7 +11,7 @@ const links = [
 ];
 
 function ThemeToggle() {
-  const [dark, setDark] = useState(document.documentElement.dataset.theme === "dark");
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
   const label = dark ? "Mode clair" : "Mode sombre";
   const Icon = dark ? Sun : Moon;
 
@@ -44,21 +44,22 @@ export function Header() {
     const contact = document.getElementById("contact");
     const partnerSection = document.getElementById("partenaires");
 
-    function highlight() {
-      if (window.scrollY <= 1) {
-        setActive("accueil");
-        return;
-      }
+    function currentSection() {
+      if (window.scrollY <= 1) return "accueil";
 
       const threshold = window.innerHeight * .42;
       const atBottom = document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 4;
-      if (atBottom || (contact && contact.getBoundingClientRect().top <= threshold)) {
-        setActive("contact");
-      } else if (partnerSection && partnerSection.getBoundingClientRect().top <= threshold) {
-        setActive("partenaires");
-      } else {
-        setActive("accueil");
-      }
+      if (atBottom || (contact && contact.getBoundingClientRect().top <= threshold)) return "contact";
+      if (partnerSection && partnerSection.getBoundingClientRect().top <= threshold) return "partenaires";
+      return "accueil";
+    }
+
+    let previous = "accueil";
+    function highlight() {
+      const current = currentSection();
+      if (current === previous) return;
+      previous = current;
+      setActive(current);
     }
 
     if (location.hash === "#contact" || location.hash === "#partenaires") {

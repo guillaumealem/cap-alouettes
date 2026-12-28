@@ -1,6 +1,6 @@
 @font-face {
   font-family: "DM Sans";
-  font-weight: 100 1000;
+  font-weight: 400 1000;
   src: url(/fonts/dm-sans.woff2) format("woff2");
   font-display: swap;
 }
@@ -25,7 +25,6 @@
   --line: #dedbd8;
   --field: #fff;
   --red: #ae0b14;
-  --action: var(--red);
   --red-dark: #900812;
   --accent: var(--red);
   --success: #116033;
@@ -145,7 +144,7 @@ h3 {
   gap: .68rem;
   padding: .94rem 1.65rem;
   min-height: 3.25rem;
-  background: var(--action);
+  background: var(--red);
   color: #fff;
   font-weight: 700;
   font-size: 1.04rem;
@@ -272,6 +271,7 @@ nav a[aria-current]::after {
   position: relative;
   align-self: stretch;
   margin-inline: -8%;
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
 }
 
 .landscape {
@@ -281,12 +281,16 @@ nav a[aria-current]::after {
   height: 100%;
   object-fit: cover;
   object-position: 90% 60%;
-  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
-  filter: grayscale(100%) contrast(1.05);
+}
+
+/* The monochrome files already include the light theme's 1.05 contrast.
+   Blend over #141414 to recover the original 0.8 brightness in dark mode. */
+[data-theme="dark"] .hero-photo {
+  background: #141414;
 }
 
 [data-theme="dark"] .landscape {
-  filter: grayscale(100%) brightness(.8);
+  opacity: .762;
 }
 
 .intro {
@@ -311,7 +315,7 @@ nav a[aria-current]::after {
 }
 
 h1,
-h2 span {
+.section-title {
   font: 400 1rem/1.035 Anton, Impact, sans-serif;
   letter-spacing: -.018em;
   text-transform: uppercase;
@@ -350,16 +354,8 @@ h1 span {
   color: var(--charcoal);
 }
 
-h2 {
-  display: flex;
-  align-items: flex-start;
-  gap: .27em;
+.section-title {
   font-size: clamp(2.4rem, 3.48vw, 4.6rem);
-}
-
-h2 span {
-  display: block;
-  font-size: 1em;
   margin-left: .055em;
 }
 
@@ -379,7 +375,6 @@ h3 {
 .feed-invite {
   display: grid;
   justify-items: start;
-  gap: 1.25rem;
   max-width: 25rem;
 }
 
@@ -387,7 +382,8 @@ h3 {
   margin-bottom: 1.2rem;
 }
 
-.feed-invite div p {
+.feed-invite p {
+  margin-bottom: 1.25rem;
   font-size: clamp(1rem, 1.26vw, 1.23rem);
   text-wrap: pretty;
 }
@@ -549,7 +545,7 @@ textarea {
 }
 
 .demo+button:disabled:hover {
-  background: var(--action);
+  background: var(--red);
   transform: none;
 }
 
@@ -634,7 +630,7 @@ footer .social {
   }
 
   nav {
-    gap: 1.75rem;
+    gap: .85rem;
   }
 }
 
@@ -649,7 +645,6 @@ footer .social {
 
   nav {
     font-size: .96rem;
-    gap: 1.05rem;
   }
 
   .intro p {
@@ -740,10 +735,10 @@ footer .social {
 
   .hero-photo {
     margin-inline: -10% 0;
+    clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .landscape {
-    clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%);
     object-position: 82% 60%;
   }
 
@@ -827,9 +822,6 @@ footer .social {
   .hero-photo {
     margin: 0;
     height: clamp(13rem, 56vw, 23rem);
-  }
-
-  .landscape {
     clip-path: polygon(0 11%, 100% 0, 100% 100%, 0 100%);
   }
 
@@ -839,7 +831,7 @@ footer .social {
     margin-block: .15em .24em;
   }
 
-  h2 {
+  .section-title {
     font-size: clamp(1.8rem, 7.2vw, 2.4rem);
   }
 
@@ -853,8 +845,8 @@ footer .social {
     padding-block: 1.75rem;
   }
 
-  .feed-invite {
-    gap: 1rem;
+  .feed-invite p {
+    margin-bottom: 1rem;
   }
 
   .feed-invite h2 {
@@ -873,16 +865,28 @@ footer .social {
 }
 
 /* Partenaires */
-.partners { padding: clamp(2.5rem, 5vw, 5rem) 0; text-align: center; }
-.partners h2 { justify-content: center; margin-bottom: 1rem; }
-.partners-grid { list-style: none; padding: 0; margin: 2rem auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 64rem; }
-.partner-card { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; min-width: 0; }
-.partner-card > a, .partner-card > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; min-height: 9rem; padding: 1.25rem; color: var(--muted); }
+.partners { display: grid; justify-items: center; padding: clamp(2.5rem, 5vw, 5rem) 0; text-align: center; }
+.partners h2 { margin-bottom: 1rem; }
+.partners-grid { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; width: min(100%, 64rem); }
+.partner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: calc(9rem + 2px);
+  height: 100%;
+  min-width: 0;
+  padding: 1.25rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+}
 .partner-card img { width: 100%; height: 6rem; object-fit: contain; }
-.partner-card > a:hover { box-shadow: inset 0 0 0 2px var(--accent); border-radius: .6rem; }
+a.partner-card:hover { box-shadow: inset 0 0 0 2px var(--accent); }
 .partner-contact { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 610px) { .partners-grid { grid-template-columns: 1fr; gap: .75rem; } .partner-card > a, .partner-card > div { min-height: 7rem; } }
-@media (min-width: 876px) and (max-width: 1130px) { nav { gap: .85rem; } }
+@media (max-width: 610px) { .partners-grid { grid-template-columns: 1fr; gap: .75rem; } .partner-card { min-height: calc(7rem + 2px); } }
 
 /* Mentions légales */
 .footer-links {

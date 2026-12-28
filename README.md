@@ -1,4 +1,4 @@
-# Cap’Alouettes
+    # Cap’Alouettes
 
 Site de l’association de course à pied et de marche de Benet, en Vendée.
 
@@ -33,3 +33,14 @@ Ouvrir [le site local](http://127.0.0.1:5173/). Si le port 5173 est occupé, Vit
 Pour vérifier la version statique, lancer `npm run build` puis `npm start`. Le dossier `dist/` peut être hébergé dans un sous-dossier ou à la racine d’un domaine.
 
 Les composants et les styles sont dans `app/`. Les photos, le logo, les polices et les [crédits](public/credits.html) sont dans `public/`.
+
+## Ressources du site
+
+`sources/` conserve les originaux. Seul `dist/` est publié. Les conversions sont effectuées une fois lors du remplacement d’une ressource. Ni Vite ni GitHub Actions ne les relancent.
+
+- Le logo SVG contient deux tracés optimisés avec Potrace et SVGO. Conserver le groupe `club`, la couleur `currentColor` des lettres et le rouge `#ae0b14`. L’en-tête et le pied de page partagent ce fichier.
+- Les photos sont dérivées du JPEG de 1 920 × 1 440 px. Le noir et blanc reprend la luminance du filtre CSS et son contraste de 1,05. Le thème sombre atténue la même image sur un fond gris foncé.
+- Jusqu’à 875 px, les fichiers AVIF de 480 et 720 px gardent le format 4:3. Sur ordinateur, les fichiers de 560, 704 et 960 px partent d’un carré de 1 440 px situé à 432 px du bord gauche. Ce découpage conserve le cadrage à 90 % et écarte les côtés invisibles. Les deux fichiers WebP servent de repli.
+- DM Sans conserve ses caractères et les graisses de 400 à 1 000. Anton conserve les caractères français utilisés dans les titres. Les licences restent dans `public/fonts/`.
+
+Après un remplacement, vérifier les chemins dans `public/sitemap.xml` et dans les composants. Tester `npm run build` puis `npm start` avec le cache vide. Avant toute autorisation Facebook, une seule photo du marais doit apparaître dans l’onglet Réseau, y compris après un changement de thème à taille de fenêtre constante.

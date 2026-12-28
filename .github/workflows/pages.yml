@@ -3,6 +3,9 @@ name: Publier Cap’Alouettes
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'sources/**'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +26,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # setup-node already provides Node, so skip the local runtime installer.
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:

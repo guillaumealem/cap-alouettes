@@ -88,16 +88,16 @@ export function FacebookFeed() {
       <div className={allowed ? "feed-controls" : "feed-invite"}>
         {allowed ? (
           <>
-            <h2><span>Actualité</span></h2>
+            <h2 className="section-title">Actualité</h2>
             <a href={club.facebook} target="_blank" rel="noopener noreferrer">
               <FacebookIcon /> Voir sur Facebook
             </a>
           </>
         ) : (
-          <div>
-            <h2><span>La vie du club</span></h2>
+          <>
+            <h2 className="section-title">La vie du club</h2>
             <p>Retrouvez les photos de nos sorties et les prochains rendez-vous des Alouettes.</p>
-          </div>
+          </>
         )}
         <button type="button" className={allowed ? "revoke" : "button"} onClick={toggle}
           aria-expanded={allowed}>
