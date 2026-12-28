@@ -106,11 +106,16 @@ export default function Home() {
     <footer>
       <div className="container">
         <a href="#accueil" className="brand" aria-label="Cap’Alouettes – Retour à l’accueil"><ClubLogo /></a>
+
         <span>Association de course à pied • Benet (85)</span>
         <div className="footer-links">
           <a className="social" href={club.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
           <LegalNotice />
+
         </div>
+        <a href="https://bff.ecoindex.fr/redirect/?url=https%3A%2F%2Fguillaumealem.github.io%2Fcap-alouettes%2F" target="_blank">
+          <img src="https://bff.ecoindex.fr/badge/?theme=light&url=https%3A%2F%2Fguillaumealem.github.io%2Fcap-alouettes%2F" alt="Ecoindex Badge" />
+        </a>
       </div>
     </footer>
   </>;
