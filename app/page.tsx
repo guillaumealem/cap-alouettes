@@ -17,7 +17,7 @@ function LegalNotice() {
         if (event.target !== event.currentTarget) return;
         const bounds = event.currentTarget.getBoundingClientRect();
         if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) {
+          event.clientY < bounds.top || event.clientY > bounds.bottom) {
           event.currentTarget.close();
         }
       }}>
@@ -44,6 +44,10 @@ function LegalNotice() {
         <section>
           <h3>Propriété intellectuelle</h3>
           <p>Les contenus du site sont protégés par les droits de leurs auteurs respectifs. Toute reproduction est soumise à leur autorisation, sauf exception légale ou licence applicable.</p>
+        </section>
+        <section>
+          <h3>Création du site</h3>
+          En cours
         </section>
       </div>
     </dialog>
