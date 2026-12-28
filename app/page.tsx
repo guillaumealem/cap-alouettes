@@ -45,10 +45,6 @@ function LegalNotice() {
           <h3>Propriété intellectuelle</h3>
           <p>Les contenus du site sont protégés par les droits de leurs auteurs respectifs. Toute reproduction est soumise à leur autorisation, sauf exception légale ou licence applicable.</p>
         </section>
-        <section>
-          <h3>Création du site</h3>
-          <p>MARNOÏ — Le numérique simple et responsable.</p>
-        </section>
       </div>
     </dialog>
   </>;
